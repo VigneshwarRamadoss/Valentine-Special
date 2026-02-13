@@ -1,0 +1,348 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("heart-bg.jpg");
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+#envelope-container {
+    text-align: center;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 360px;
+    height: 230px;
+    background-color: #ff6987;
+    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 0 0 10px 10px;
+    transition: transform 0.6s ease;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.envelope-body {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #ff6987;
+    z-index: 3;
+    clip-path: polygon(0 0, 0 100%, 100% 100%, 100% 0, 50% 50%);
+    border-radius: 0 0 10px 10px;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ff4d6d;
+    clip-path: polygon(0 0, 100% 0, 50% 50%);
+    transform-origin: top;
+    z-index: 4;
+    transition: transform 0.4s ease 0.1s;
+    border-radius: 10px 10px 0 0;
+}
+
+.letter-preview {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 5px;
+    background-color: #fff;
+    z-index: 2;
+    transition: transform 0.6s ease 0.3s;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.letter-inner {
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.letter-inner p {
+    font-size: 22px;
+    color: #ff4d6d;
+    font-weight: bold;
+}
+
+.tap-instruction {
+    margin-top: 35px;
+    font-size: 20px;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    animation: bounce 1.2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Open State */
+.envelope-wrapper.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-wrapper.open .letter-preview {
+    transform: translateY(-180px);
+}
+
+.envelope-wrapper.open {
+    transform: translateY(60px) scale(1.1);
+}
+
+#letter-container {
+    display: none;
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.letter-window {
+    width: 90vw;
+    max-width: 800px;
+    aspect-ratio: 3/2;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    background-image: url("window.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 12px;
+    padding-top: 130px;
+    /* Adjusted for better content fit */
+
+    transform: scale(1.2);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.letter-window.open {
+    transform: scale(1);
+    opacity: 1;
+}
+
+h1 {
+    font-size: 24px;
+    /* Smaller title to save space */
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+}
+
+p {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Cat */
+
+.cat {
+    width: 150px;
+    /* Reduced side to prevent overlap */
+    margin: 5px 0;
+    transition: width 0.4s ease;
+}
+
+.letter-window.final .cat {
+    width: 160px;
+}
+
+/* buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+    margin-top: 10px;
+}
+
+.no-wrapper {
+    position: relative;
+}
+
+.btn {
+    width: 110px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.yes-btn,
+.no-btn {
+    width: 110px;
+    height: auto;
+    display: inline-block;
+}
+
+.yes-btn {
+    position: relative;
+    z-index: 2;
+    transform-origin: center center;
+    transition: transform 0.3s ease;
+}
+
+.no-btn {
+    z-index: 1;
+    position: relative;
+    transition: transform 0.15s ease;
+    cursor: default;
+}
+
+.final-text {
+    font-family: 'Aldrich', sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.5;
+    text-align: center;
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    margin-top: 15px;
+    color: #333;
+    max-width: 85%;
+}
+
+.quote {
+    font-family: "Aldrich", sans-serif;
+    font-size: 15px;
+    /* More elegant, smaller font */
+    font-style: italic;
+    color: #444;
+    max-width: 80%;
+    margin: 5px auto;
+    line-height: 1.4;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 12px;
+    border-radius: 10px;
+    border-left: 2px solid rgba(255, 105, 135, 0.4);
+    /* Nice letter touch */
+}
+
+
+/* ── Music Toggle Button ── */
+.music-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 999;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease, background 0.3s ease, transform 0.2s ease,
+        box-shadow 0.3s ease;
+    box-shadow: 0 0 12px rgba(255, 105, 135, 0.4);
+}
+
+.music-toggle:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 105, 135, 0.6);
+}
+
+.music-toggle:active {
+    transform: scale(0.95);
+}
+
+.music-toggle.muted {
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
+}
+
+@keyframes music-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 12px rgba(255, 105, 135, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 22px rgba(255, 105, 135, 0.7);
+    }
+}
+
+.music-toggle:not(.muted) {
+    animation: music-pulse 2s ease-in-out infinite;
+}
+
+/* ── Floating Hearts ── */
+#hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+    /* behind everything */
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    color: rgba(255, 105, 135, 0.4);
+    font-size: 20px;
+    user-select: none;
+    animation: float-up linear forwards;
+}
+
+@keyframes float-up {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) translateX(var(--drift)) rotate(var(--rotation));
+        opacity: 0;
+    }
+}

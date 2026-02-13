@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Valentine Letter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Pixelify+Sans:wght@400..700&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+  <div id="hearts-container"></div>
+  <!-- Background Music -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="valentine_music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Mute / Unmute Toggle -->
+  <button id="music-toggle" class="music-toggle" title="Toggle Music" aria-label="Toggle music">
+    🔇
+  </button>
+  <!-- Envelope Screen -->
+  <div id="envelope-container">
+    <div class="envelope-wrapper">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="envelope-body"></div>
+        <div class="letter-preview">
+          <div class="letter-inner">
+            <p>For You...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="tap-instruction">♡ Tap to Open ♡</p>
+  </div>
+
+  <!-- Letter Screen -->
+  <div id="letter-container">
+    <div class="letter-window">
+      <h1 id="letter-title">Will you be my Valentine?</h1>
+      <img src="cat_heart.gif" class="cat" id="letter-cat" />
+
+      <div class="buttons" id="letter-buttons">
+        <img src="yes.png" class="btn yes-btn" alt="Yes" />
+
+        <div class="no-wrapper">
+          <img src="no.png" class="btn no-btn" alt="No" />
+        </div>
+      </div>
+
+      <p id="final-text" class="final-text" style="display: none">
+        <strong>"You are in my heart, you shall be in there forever... My greatest wish is that you are happy when
+          you think of me. I am when I think of you."</strong>
+      </p>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
